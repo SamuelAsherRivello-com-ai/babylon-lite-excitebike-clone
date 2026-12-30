@@ -2,9 +2,24 @@
 .race_canvas { position: absolute; width: 100%; height: 100%; image-rendering: pixelated; }
 .race_hud { position: absolute; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-around; gap: 5px; padding: 8px; background: #192b35e8; }
 .race_hud strong { color: #ffcf65; letter-spacing: .08em; }
+.heat_gauge { width: clamp(78px, 13vw, 150px); flex-shrink: 0; }
+.heat_label { display: flex; justify-content: space-between; gap: 6px; font-size: .8em; line-height: 1.2; }
+.heat_track { height: 9px; overflow: hidden; border: 1px solid #e6cb87; border-radius: 3px; background: #101b20; }
+.heat_fill { height: 100%; background: #8fca72; transition: width .1s linear; }
+.heat_gauge_warm .heat_fill { background: #ffca57; }
+.heat_gauge_hot .heat_fill { background: #ee6248; }
+.heat_gauge_hot .heat_label { color: #ff8a71; }
+.heat_gauge_hot .heat_track { border-color: #ff8a71; }
 .race_scene button { color: #fff6d7; background: #28404c; border: 2px solid #e6cb87; border-radius: 5px; padding: .35em .65em; font: inherit; cursor: pointer; }
 .race_help { position: absolute; top: 15%; left: 50%; transform: translateX(-50%); white-space: nowrap; color: #f7dbad; text-shadow: 1px 1px #1b1b1b; }
 .race_controls { position: absolute; left: 2%; right: 2%; bottom: 2%; display: flex; justify-content: center; gap: 1%; touch-action: none; }
 .race_controls button { min-width: 10%; opacity: .9; touch-action: none; }
 .race_finish { position: absolute; inset: 20% 20% 25%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: #1d313bea; border: 3px solid #f0c873; text-align: center; }
 .race_finish strong { font-size: 2em; color: #ffcf65; }
+@media (max-width: 600px) {
+  .race_hud { padding-right: 40px; }
+  .race_hud strong { visibility: hidden; width: 56px; flex-shrink: 0; }
+  .race_help { top: 20%; }
+  .race_controls { bottom: 24%; }
+  #project_title { color: #ffcf65; font-weight: 700; }
+}

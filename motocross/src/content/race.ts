@@ -1,6 +1,6 @@
 export interface Controls { throttle: boolean; boost: boolean; up: boolean; down: boolean; left: boolean; right: boolean }
 export interface Rider { x: number; lane: number; speed: number; height: number; velocityY: number; pitch: number; heat: number; crash: number; overheated: boolean }
-export interface Race { rider: Rider; opponents: Rider[]; elapsed: number; finished: boolean; place: number }
+export interface Race { rider: Rider; opponents: Rider[]; elapsed: number; finished: boolean; place: number; laneUpHeld: boolean; laneDownHeld: boolean }
 export interface Obstacle { x: number; kind: "ramp" | "mud" | "cool"; length: number }
 
 export const FINISH = 3000;
@@ -13,18 +13,22 @@ export const COURSE: Obstacle[] = [
   { x: 2820, kind: "ramp", length: 60 },
 ];
 const rider = (lane: number, x = 0): Rider => ({ x, lane, speed: 0, height: 0, velocityY: 0, pitch: 0, heat: 0, crash: 0, overheated: false });
-export function newRace(): Race { return { rider: rider(1), opponents: [rider(0, 20), rider(2, 35), rider(3, 12)], elapsed: 0, finished: false, place: 4 }; }
+export function newRace(): Race { return { rider: rider(1), opponents: [rider(0, 20), rider(2, 35), rider(3, 12)], elapsed: 0, finished: false, place: 4, laneUpHeld: false, laneDownHeld: false }; }
 export function stepRace(race: Race, keys: Controls, dt: number): void {
   if (race.finished) return;
   dt = Math.min(Math.max(dt, 0), 0.05);
   race.elapsed += dt;
   const p = race.rider;
+  const laneUpPressed = keys.up && !race.laneUpHeld;
+  const laneDownPressed = keys.down && !race.laneDownHeld;
+  race.laneUpHeld = keys.up;
+  race.laneDownHeld = keys.down;
   if (p.crash > 0) { p.crash = Math.max(0, p.crash - dt); p.speed = Math.max(0, p.speed - 100 * dt); }
   else {
     const onGround = p.height <= 0;
-    p.lane = Math.max(0, Math.min(3, p.lane + ((keys.down ? 1 : 0) - (keys.up ? 1 : 0)) * dt * 1.8));
-    p.pitch = Math.max(-1, Math.min(1, p.pitch + ((keys.left ? -1 : 0) - (keys.right ? -1 : 0)) * dt * 2));
-    if (onGround) p.pitch *= Math.max(0, 1 - dt * 5);
+    p.lane = Math.max(0, Math.min(3, p.lane + Number(laneDownPressed) - Number(laneUpPressed)));
+    if (onGround) p.pitch = 0;
+    else p.pitch = Math.max(-1, Math.min(1, p.pitch + ((keys.right ? 1 : 0) - (keys.left ? 1 : 0)) * dt * 2));
     const boost = keys.boost && !p.overheated;
     p.heat = Math.max(0, Math.min(100, p.heat + (boost ? 25 : -12) * dt));
     if (p.heat >= 100) p.overheated = true;
@@ -41,7 +45,7 @@ export function stepRace(race: Race, keys: Controls, dt: number): void {
     p.velocityY -= 125 * dt;
     if (p.height <= 0) {
       if (p.velocityY < -55 && Math.abs(p.pitch) > 0.55) { p.crash = 1.4; p.speed *= 0.3; }
-      p.height = 0; p.velocityY = 0;
+      p.height = 0; p.velocityY = 0; p.pitch = 0;
     }
   }
   race.opponents.forEach((opponent, index) => {

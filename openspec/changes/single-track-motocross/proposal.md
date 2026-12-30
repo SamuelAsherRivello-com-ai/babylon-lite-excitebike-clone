@@ -8,6 +8,7 @@ Provide a playable single-player motocross game inspired by classic lane-based r
 
 - Replace the template showcase with one course, computer-controlled riders, racing controls, jumps, heat, crashes and results.
 - Supply original pixel artwork, keyboard and touch controls, pause and replay.
+- Refine lane changes and airborne tilt, and display engine heat as a meter.
 - Document, test, release and publish the game.
 
 ## Capabilities

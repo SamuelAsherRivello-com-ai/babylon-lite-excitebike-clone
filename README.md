@@ -9,7 +9,7 @@ A single-player, side-scrolling motocross race inspired by classic lane-based ra
 ## How to play
 
 - **Z**: throttle; **X**: boost (boost raises engine heat; overheating slows you until it cools).
-- **Up / Down**: change lane; **Left / Right**: tilt the bike in the air.
+- **Up / Down**: move one lane per press; **Left / Right**: tilt the bike while airborne.
 - **P**: pause or resume. Touch buttons provide the same riding controls.
 - Ramps launch the bike. Land with a level bike, avoid other riders and muddy sections, and reach the finish. Select **Race again** to replay.
 
