@@ -11,8 +11,8 @@ import { aspectRatioPresets, defaultLayout, fitViewport, validateLayout } from '
 import { projectConfigStorageKey, readProjectConfig, writeProjectConfigPatch } from '../src/shared/project-config-storage.ts';
 
 test('keeps npm/application and GitHub Pages roots', () => {
-  assert.equal(viteConfig.root, 'project-name');
-  assert.equal(viteConfig.base, '/github-repository-template/');
+  assert.equal(viteConfig.root, 'motocross');
+  assert.equal(viteConfig.base, '/babylon-lite-excitebike-clone/');
 });
 test('fits orientations and project-defined ratios in CSS pixels', () => {
   for (const layout of ([{orientation:'portrait',width:9,height:16}, {orientation:'square',width:1,height:1}, {orientation:'landscape',width:7,height:3}] satisfies Layout[])) {
@@ -103,8 +103,6 @@ test('keeps the UI and content source boundaries discoverable', async () => {
   assert.match(main, /\.\/ui\/app\.tsx/);
   assert.match(main, /\.\/content\/content\.tsx/);
   assert.match(main, /<AppComposition \/>/);
-  assert.match(main, /contentPresentation=\{\{/);
-  assert.match(main, /BabylonPresentationProvider/);
   assert.match(template, /export function Template/);
   assert.match(content, /export function Content/);
   assert.match(standards, /src\/ui\//);

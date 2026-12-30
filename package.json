@@ -1,12 +1,12 @@
 {
-  "name": "github-repository-template",
+  "name": "babylon-lite-excitebike-clone",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "npm run check:typescript-source && npm run typecheck && npm test && vite build",
     "preview": "vite preview",
-    "test": "node --import tsx --test --test-isolation=none project-name/test/page.test.ts project-name/test/content.test.ts",
+    "test": "node --import tsx --test --test-isolation=none motocross/test/page.test.ts motocross/test/content.test.ts motocross/test/race.test.ts",
     "typecheck": "tsc -p tsconfig.app.json && tsc -p tsconfig.node.json",
     "check:typescript-source": "tsx scripts/check-typescript-source.ts"
   },

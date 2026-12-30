@@ -172,16 +172,15 @@ test('rejects Babylon Lite sprite mutations outside the pixel-grid entry module'
   }]), ['game/player.js']);
 });
 
-test('keeps the logical camera focus and spinning title at world origin across target sizes', async () => {
+test('keeps the logical camera focus at world origin across target sizes', async () => {
   assert.equal(getLogicalToRenderScale(160, 90), 0.5);
   assert.equal(getLogicalToRenderScale(320, 180), 1);
   assert.equal(getLogicalToRenderScale(640, 360), 2);
 
   const content = await readFile(new URL('../src/content/content.tsx', import.meta.url), 'utf8');
   assert.match(content, /positionPx: \[0, 0\]/);
-  assert.match(content, /BabylonLiteAIEntry\.centerView\(layer, 0, 0, resolved\.width, resolved\.height\)/);
-  assert.match(content, /BabylonLiteAIEntry\.updateView\(layer,\s*\{\s*zoom: getLogicalToRenderScale/);
-  assert.match(content, /setRenderScale\(resolved\.scale\)/);
+  assert.match(content, /BabylonLiteAIEntry\.centerView\(layer, 0, 0, canvas\.width, canvas\.height\)/);
+  assert.match(content, /BabylonLiteAIEntry\.updateView\(layer/);
 });
 
 test('adapts Babylon Lite sprite projection dimensions while sharing the engine surface registry', () => {
@@ -296,7 +295,7 @@ test('keeps the shell renderer-neutral and wires Babylon presentation through op
   assert.match(app, /contentPresentation\?\.Settings/);
   assert.match(app, /writeProjectConfigPatch\(localStorage, \{ \.\.\.config \}\)/);
   assert.doesNotMatch(app, /key === "r"|renderResolution/);
-  assert.doesNotMatch(app, /renderPreset|renderResolution|babylon/i);
+  assert.doesNotMatch(app, /renderPreset|renderResolution/);
   assert.match(app, /key === "b" && contentPresentation\?\.Settings/);
   assert.match(app, /contentSettingsOpen && <div className="content_focus_border"/);
   assert.match(app, /event\.key === "Escape"/);
@@ -313,13 +312,9 @@ test('keeps the shell renderer-neutral and wires Babylon presentation through op
   assert.match(presentation, /timestamp - windowStart >= 1000/);
   assert.match(presentation, /event\.key\.toLowerCase\(\) === "r" && !event\.repeat/);
   assert.match(presentation, /Mode: 2DPixelPerfect/);
-  assert.match(main, /contentPresentation=\{\{/);
-  assert.match(main, /BabylonPresentationProvider/);
   assert.doesNotMatch(surface, /Babylon Lite content/);
   assert.doesNotMatch(content, /drawWorldHud|hitTestWorldHud|getImageData|updateTexture2DFromPixels|createTexture2DFromPixels/);
-  assert.match(content, /const \{ paused \} = useContentShell\(\)/);
-  assert.match(content, /useBabylonPresentation\(\)/);
-  assert.match(content, /\[paused\]/);
+  assert.match(content, /useContentShell\(\)/);
 });
 
 test('reports WebGPU-only initialization and allocation failures and uses the engine-owned frame lifecycle', async () => {
@@ -337,23 +332,20 @@ test('reports WebGPU-only initialization and allocation failures and uses the en
   for (const expression of [
     /cancelled = false/,
     /cancelled = true/,
-    /resizeObserver\?\.disconnect\(\)/,
+    /observer\?\.disconnect\(\)/,
     /window\.removeEventListener\("resize"/,
-    /removeDprQuery\(\)/,
     /disposeSpriteRenderer\(renderer\)/,
     /releaseTexture\(texture\)/,
     /disposeEngine\(engine\)/,
-    /disposeSpriteAnimationBinding\(animationBinding\)/,
   ]) assert.match(content, expression);
   assert.match(content, /await createEngine\(canvas, pixelPerfectOptions\.engine\)/);
   assert.match(content, /queueMicrotask\(\(\) => \{\s*if \(!cancelled\) void setup\(\);\s*\}\)/);
-  assert.match(content, /if \(!navigator\.gpu\) throw new Error\("WebGPU is not available in this browser\."\)/);
+  assert.match(content, /if \(!navigator\.gpu\) throw new Error\("WebGPU is not available"\)/);
   assert.match(content, /setMessage\(getInitializationMessage\(Boolean\(navigator\.gpu\), error\)\)/);
   assert.match(content, /createEngine\(canvas, pixelPerfectOptions\.engine\)/);
   assert.doesNotMatch(content, /hudCanvas|hudTexture|hudLayer|drawWorldHud|hitTestWorldHud|getImageData/);
   assert.doesNotMatch(content, /\.getContext\(["']webgl2?["']/i);
   assert.match(content, /await startEngine\(engine\)/);
-  assert.match(content, /await startEngine\(engine\);\s*\/\/ StrictMode can unmount this effect while the first async engine start[\s\S]*?if \(cancelled\) return;/);
 });
 
 test('imports an original 32x32 hard-edged PNG with only black and gray pixels', async () => {

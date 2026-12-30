@@ -83,10 +83,10 @@ testing. Human players may enable sound in the normal experience.
   configuration, and repository metadata. Run Git, dependency, build, test,
   and run commands from this root unless the resulting project's inspected
   configuration says otherwise.
-- `project-name/` is the Vite application root. Keep app source, tests, and
+- `motocross/` is the Vite application root. Keep app source, tests, and
   assets there unless the chosen stack deliberately changes the layout.
 - Project documentation assets belong in `docs/` at the repository root.
-- Keep `project-name/` as the Vite root and synchronize the GitHub repository
+- Keep `motocross/` as the Vite root and synchronize the GitHub repository
   URL with the resulting project repository when this template baseline is
   retained.
 - When creating a project from this template, rename the copied

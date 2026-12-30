@@ -15,7 +15,7 @@
     ]
   },
   "include": [
-    "project-name/src/**/*.ts",
-    "project-name/src/**/*.tsx"
+    "motocross/src/**/*.ts",
+    "motocross/src/**/*.tsx"
   ]
 }

@@ -1,172 +1,54 @@
-<!-- AI: Keep commands rooted at the repository. The Vite application, source, tests, and build output belong in project-name/. Work within the following HTML template -->
-<a href="docs/samuel-asher-rivello-banner.png"><img src="docs/samuel-asher-rivello-banner.png" width="640" alt="Banner" /></a>
-<BR>
+# Dirt Dash
 
-[![Babylon Lite](https://img.shields.io/badge/Babylon_Lite-WebGPU-4B6EAF?logo=webgpu&logoColor=white)](https://www.npmjs.com/package/@babylonjs/lite)
-[![GitHub Actions](https://img.shields.io/github/actions/workflow/status/SamuelAsherRivello/github-repository-template/deploy-pages.yml?label=GitHub%20Actions)](https://github.com/SamuelAsherRivello/github-repository-template/actions)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
-[![Template](https://img.shields.io/badge/GitHub-Template-181717?logo=github)](https://github.com/SamuelAsherRivello/github-repository-template/generate)
-[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
-[![WebGPU](https://img.shields.io/badge/WebGPU-required-005A9C?logo=webgpu&logoColor=white)](https://www.w3.org/TR/webgpu/)
+[Play Dirt Dash](https://samuelasherrivello-com-ai.github.io/babylon-lite-excitebike-clone/)
 
-# Video
+![Dirt Dash in play](docs/game-screenshot.png)
 
-[![Watch the game project template video](docs/marketing/game-project-template-video.png)](https://www.youtube.com/watch?v=SmVa-FBMTbs)
+A single-player, side-scrolling motocross race inspired by classic lane-based racing. Race three computer riders across one course. This is an independent game with original pixel artwork, not an official Nintendo product.
 
-# {project-name}
+## How to play
 
-<!-- AI: Do not add more than one sentence of introductory text at the top of this section. -->
+- **Z**: throttle; **X**: boost (boost raises engine heat; overheating slows you until it cools).
+- **Up / Down**: change lane; **Left / Right**: tilt the bike in the air.
+- **P**: pause or resume. Touch buttons provide the same riding controls.
+- Ramps launch the bike. Land with a level bike, avoid other riders and muddy sections, and reach the finish. Select **Race again** to replay.
 
-<!-- AI: Update this project summary when the template is used. -->
-This is the project repo....
+The browser must support WebGPU. A recent WebGPU-enabled browser and compatible graphics device are required. The controls and race are approximations inspired by Excitebike, not a recreation of its original track data or exact AI.
+
+## Development
+
+Install Node.js 24, then run:
+
+```sh
+npm ci
+npm run dev
+npm run check:typescript-source
+npm run typecheck
+npm test
+npm run build
+```
+
+The Vite application is in `motocross/`. The original pixel sprites and track image were created for this project. It uses [Babylon Lite](https://www.npmjs.com/package/@babylonjs/lite), React and Vite. No music or backend is included. Airborne bike rotation and non-integer scaling can soften the pixel-perfect appearance.
+
+## Release
+
+`version.txt` is the version source. Increase its patch component for the next release, run `npm run build`, commit and push to `main`, then dispatch the **Release** workflow with `source_sha` set to the full verified `main` commit SHA. The workflow verifies the source and creates a matching tag and GitHub Release. The Pages workflow builds pushes to `main` and can be dispatched separately for the exact release tag.
 
 ## Original AI Prompt
 
-<!-- AI: Populate with the the earliest substantive user prompt that started this project. Replace the placeholder within the <details> below with the original prompt text. -->
+[{original-ai-prompt-url}]({original-ai-prompt-url})
 
-<details>
-<summary>Read the full original prompt</summary>
+The original chat URL was not available during setup.
+
+<details><summary>Original request</summary>
 
 ```text
-
-Create a new project from this template.
-
-Type: {App | Game}
-Orientation: {Portrait | Landscape}
-
-Project description:
-{Describe the app or game, including its core purpose and important features.}
-
-For games:
-Rendering: {2D Pixel Perfect | 3D}
-
+[$ai-skills-create-game](C:\Users\srive\.agents\skills\ai-skills-create-game\SKILL.md) using https://github.com/SamuelAsherRivello-com-ai/github-repository-template for a single player version of excitebike.
+https://en.wikipedia.org/wiki/Excitebike. 2d game with the original controls, ai, and levels. have 1 level to play and that's it.
+https://itch.io/games/tag-excitebike use these for inspiration and for 2d artwork. or find/create your own
+create a repo and commit and push and [$ai-skills-create-dreamhost-deployment-fast](C:\Users\srive\.agents\skills\ai-skills-create-dreamhost-deployment-fast\SKILL.md) so I can play it from the readme
 ```
 
 </details>
 
-## Live Demo
-
-<!-- AI: Keep exactly one bullet containing the demo link and no other visible text. Do not mention releases or add other text here. Keep this one link updated to the deployed demo URL. -->
-
-- [Play the live demo](https://samuelasherrivello-com-ai.github.io/github-repository-template/)
-
-
-## Images
-
-<!-- AI: Do not add more than one sentence of introductory text at the top of this section. Work within the following HTML template -->
-
-### Landscape
-
-<a href="docs/screenshot-landscape.png"><img src="docs/screenshot-landscape.png" width="640" alt="Desktop view of the template in landscape mode" /></a>
-
-### Portrait
-
-<a href="docs/screenshot-portrait.png"><img src="docs/screenshot-portrait.png" width="640" alt="Desktop view of the template in portrait mode" /></a>
-
-## Table of Contents
-
-<!-- AI: Do not add more than one sentence of introductory text at the top of this section. -->
-
-<!-- AI: Do not include anything above the Table of Contents within the Table of Contents. -->
-1. [Getting Started](#getting-started)
-2. [Project Details](#project-details)
-3. [Credits](#credits)
-
-## Getting Started
-
-<!-- AI: Do not add more than one sentence of introductory text at the top of this section. -->
-
-<!-- AI: Update this getting-started summary when the template is used. -->
-This is the getting started...
-
-### 🛠 Build Project
-
-<!-- AI: Do not add more than one sentence of introductory text at the top of this section. -->
-
-1. From the repository root, run `npm install`.
-2. Run `npm run build`.
-
-### 🛠 Run Project
-
-<!-- AI: Do not add more than one sentence of introductory text at the top of this section. -->
-
-1. From the repository root, run `npm run dev` and open the localhost URL Vite prints.
-2. Run `npm test` to execute the focused source checks.
-
-### 🛠 Release Version
-
-<!-- AI: Do not add more than one sentence of introductory text at the top of this section. -->
-
-1. Run `npm test` and `npm run build` from the repository root.
-2. Push to `main` to deploy through the GitHub Pages workflow.
-3. Run the **Release** workflow from GitHub Actions to bump the patch version, tag it, and create the GitHub release.
-
-## Project Details
-
-<!-- AI: Do not add more than one sentence of introductory text at the top of this section. -->
-
-<!-- AI: Update these project details when the template is used. -->
-This is the project details...
-
-### 🤖 AI
-
-<!-- AI: Do not add more than one sentence of introductory text at the top of this section. -->
-
-- [AI Overview](docs/ai-overview.md) describes the built-in and optional AI
-  resources.
-
-### 🧠 Deep Dive
-
-<!-- AI: Do not add more than one sentence of introductory text at the top of this section. -->
-
-- [Deep Dive Overview](docs/deep-dive-overview.md) summarizes the project's
-  technical details for developers.
-
-### 📦 Packages
-
-<!-- AI: Do not add more than one sentence of introductory text at the top of this section. -->
-
-- [Vite](https://vite.dev/) provides local development and production builds.
-
-### 📝 Structure
-
-<!-- AI: Keep this section to exactly four bullet points. -->
-
-- `docs/` contains canonical README images and project documentation assets.
-- `project-name/src/content/` contains the app or game's primary content layer.
-- `project-name/src/shared/` contains shared utilities and cross-cutting code.
-- `project-name/src/ui/` contains the React UI and HUD composition.
-
-## Credits
-
-<!-- AI: Do not add more than one sentence of introductory text at the top of this section. -->
-
-<!-- AI: Preserve established attribution and ownership. Customize the following subsections only from confirmed contributor, contact, and license information; do not infer a new owner from the repository name. -->
-### 💡 Contributors
-
-<!-- AI: Do not add more than one sentence of introductory text at the top of this section. -->
-
-<!-- AI: Preserve existing contributor credit and add contributors only when confirmed. Do not automatically advance experience counts or their reference year. -->
-- Samuel Asher Rivello - Over 25 years of game development XP (2026)
-
-### 💡 Contact
-
-<!-- AI: Do not add more than one sentence of introductory text at the top of this section. -->
-
-<!-- AI: Preserve confirmed contact destinations and their order unless requested otherwise. Use readable display URLs without a protocol or trailing slash while keeping the real link target intact. Do not invent accounts or change target capitalization based on display styling. -->
-- [LinkedIn.com/in/SamuelAsherRivello](https://Linkedin.com/in/SamuelAsherRivello) ⭐ 
-- [GitHub.com/SamuelAsherRivello](https://github.com/SamuelAsherRivello/)
-- [Twitter.com/srivello](https://twitter.com/srivello/)
-- Resume / Portfolio: [SamuelAsherRivello.com](http://www.SamuelAsherRivello.com)
-
-
-### 💡 License
-
-<!-- AI: Do not add more than one sentence of introductory text at the top of this section. -->
-
-<!-- AI: Keep the license name linked to the actual relative license file and verify that its terms match this statement. Keep the copyright holder and year consistent with that file. Do not change license terms, ownership, or dates without an explicit request. -->
-- Provided as-is under the [MIT License](LICENSE).
-
-- Copyright © 2026 Rivello Multimedia Consulting, LLC.
+The later clarification requested GitHub Pages instead of DreamHost.

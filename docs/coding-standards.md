@@ -29,7 +29,7 @@ programs, rejects authored JS and orphan TS, and excludes generated `dist/`,
 dependencies, coverage and browser-test outputs. No first-party tests or tools
 are exempt, and there are no external JavaScript fixtures.
 
-When renaming `project-name/` in a consumer, update both tsconfig include lists,
+When renaming `motocross/` in a consumer, update both tsconfig include lists,
 npm test paths, Vite root, documentation, workflows and ignore rules together.
 Browser automation must be headless/no-window. If a required capability needs
 a headed browser, launch it minimized without taking focus; never open a normal
